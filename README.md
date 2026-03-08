@@ -18,7 +18,12 @@ This analysis explores how diabetes prevalence varies across demographic groups 
 - Data extraction and transformation using Python.
 - SQL-based analysis with SQLite.
 - Exploratory data analysis and visualization.
-- Building a reproducible ETL workflow. 
+- Building a reproducible ETL workflow.
+
+
+## Visualization Preview
+![Diabetes Rate by Age Group](images/diabetes_age_chart.png)
+
 
 ---
 
@@ -72,12 +77,14 @@ These charts illustrate demographic differences in diabetes prevalence.
 
 
 ## Example SQL Query
+```sql
 SELECT age_group,
        COUNT(*) AS total,
        SUM(diabetes_012) AS diabetes_cases,
        ROUND(CAST(SUM(diabetes_012) AS FLOAT) / COUNT(*), 2) AS diabetes_rate
 FROM health_indicators
 GROUP BY age_group;
+```
 
 
 
