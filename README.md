@@ -1,107 +1,112 @@
-# ETL Health Project: Diabetes Indicators Analysis
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and exploratory SQL analysis using a health indicators dataset. The analysis focuses on diabetes trends by **age group** and **gender** using SQLite and Python (`pandas`).
+# Diabetes Health Indicator Analysis
+
+
+## Project Overview
+This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and exploratory SQL analysis using a public health indicators dataset related to diabetes.
+
+This analysis explores how diabetes prevalence varies across demographic groups such as age and gender, using Python, SQLite, and SQL queries. 
+
+
+## Skills Demonstrated
+- Problem Statement
+- Key Insights
+- Methodology
+- Tools Used
+- Visual Insights
+- Data extraction and transformation using Python.
+- SQL-based analysis with SQLite.
+- Exploratory data analysis and visualization.
+- Building a reproducible ETL workflow. 
 
 ---
 
-## Dataset
+## Problem Statement
+Public health organizations need to understand which demographic groups may be at higher risk for diabetes in order to support targeted prevention efforts and health business strategies. 
 
-The dataset is stored locally as `diabetes_health.db`, which contains a single table, `health_indicators`, transformed from a cleaned CSV file.
+This project explores demographic patterns in diabetes prevalence using a structured ETL and analysis workflow.
+
+
+
+## Key Insights
+- Diabetes prevalence increases significantly across older age groups.
+- Diabetes rates between males and females were relatively similar in this dataset.
+- Age appears to be a stronger differentiating factor than gender in the analyzed sample.
+
+
+
+## Methodology
+
+# Extract 
+Raw health indicator data was loaded from a CSV dataset. 
+
+# Transform
+Data cleaning included: 
+- Standardizing column names
+- Handling missing values
+- Preparing fields for analysis
+
+# Load
+Cleaned data was inserted into a SQLite database:
+diabetes_health.db
 
 ---
 
-## Tools & Technologies
-
-- Python3
-- pandas
-- SQLite3
+## Tools Used
+- Python
+- Pandas
+- SQLite
+- SQL
+- Jupyter Notebook
 - VS Code
 
----
 
-## Project Structure
 
-1. diabetes_health.db: SQLite database with health data.
-2. diabetes_012_health_csv: Original csv source.
-3. etl_diabetes.py: Cleans and loads csv into SQLite.
-4. analyze_diabetes_sql.py: SQL queries and analysis.
-5. viz_diabetes.ipynd: Visualizations & insights.
-6. README.md: Documentation.
+## Visual Insights
+The analysis includes visualizations for:
+- Diabetes rates by age group
+- Diabetes rates by gender
+These charts illustrate demographic differences in diabetes prevalence.
 
----
 
-## ETL Process Overview
 
-1. **Extraction:** Raw health data loaded from CSV.
-2. **Transform:** Cleaned column names, handled missing values, normalized data using `etl_diabetes.py`.
-3. **Load:** Data inserted into a local SQLite database (`diabetes_health.db`).
-
----
-
-## Key SQL Queries
-
-- **Query 1:** Diabetes Rate by Age Group
-- **Query 2:** Diabetes Rate by Gender
-
----
-
-## Query Preview
-
-<details>
-<summary>Click to view Query 1 (Diabetes by Age Group)</summary>
-
-```sql
-SELECT age_group, COUNT(*) AS total,
+## Example SQL Query
+SELECT age_group,
+       COUNT(*) AS total,
        SUM(diabetes_012) AS diabetes_cases,
        ROUND(CAST(SUM(diabetes_012) AS FLOAT) / COUNT(*), 2) AS diabetes_rate
 FROM health_indicators
 GROUP BY age_group;
 
-</details>
+
+
+## Project Files
+```
+etl.diabetes.py                    # ETL pipeline
+analyze_diabetes_sql.py            # SQL analysis
+viz_diabetes.ipynb                 # Analysis Visualizations
+diabetes_health.db                 # SQLite database
+diabetes_012_health_indicators.csv # Raw dataset
+README.md
 ```
 
----
 
-## Visual Insights
+## Limitations & Future Improvements
+- Expand analysis to additional demographic factors.
+- Add time-based trend analysis.
+- Explore predictive modeling techniques.
+- Build an interactive dashboard version.
 
-- Diabetes rates by age group (bar chart).
-- Diabetes rates by gender (bar chart).
-- Query validation included.
 
----
-
-## Features
-
-- Cleaned and transformed real-world health data.
-- Built a local SQLite database for analysis.
-- Executed SQL queries grouped by key demographics.
-- Created reusable scripts for querying & visualization.
-
----
-
-## Limitations and Next Steps
-
-1. **More Demographics:** Current dataset lacks zip code, income level, and
-   insurance information.
-2. **Time Trends:** Add year-over-year data for trend analysis.
-3. **Predictive Modeling:** Expand to logistic regression or decision trees.
-4. **Interactive Dashboard:** Compare local results to CDC national data.
-
-___
-
-## How to Run
-
-1. Clone the repo.
-2. Run analysis.
-3. Open visualization.
-
----
 
 ## Data Source
+Kaggle public health dataset. 
 
-The dataset was sourced from Kaggle, including diabetes indicators, age, BMI, cholesterol, blood pressure, and physical activity. Transformed and loaded into diabetes_health.db for this project. Some download links may require a Kaggle login. 
+
+
+## Author
+H. Brooks
 
 ## Author
 H. Brooks 
