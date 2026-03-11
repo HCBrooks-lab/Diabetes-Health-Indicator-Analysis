@@ -69,10 +69,16 @@ diabetes_health.db
 
 
 ## Visual Insights
-The analysis includes visualizations for:
-- Diabetes rates by age group
-- Diabetes rates by gender
-These charts illustrate demographic differences in diabetes prevalence.
+
+### Gender Distribution of Respondents
+![Gender Distribution](images/gender_distribution.png)
+
+The dataset includes approximately 253,680 respondents, with females slightly outnumbering males. This gives context for interpreting demographic patterns in the analysis. 
+
+### Diabetes by Age Group
+![Diabetes Rate by Age Group](images/diabetes_age_chart.png)
+
+Diabetes prevalence increases across older age groups, suggeting that age may be a stronger differentiating factor than gender in this dataset. 
 
 
 
@@ -115,5 +121,3 @@ Kaggle public health dataset.
 ## Author
 H. Brooks
 
-## Author
-H. Brooks 
