@@ -36,12 +36,11 @@ This project explores demographic patterns in diabetes prevalence using a struct
 
 ## Key Insights
 - Diabetes prevalence increases significantly across older age groups.
-- Diabetes rates between males and females were relatively similar in this dataset.
-- Age appears to be a stronger differentiating factor than gender in the analyzed sample.
+- Diabetes rates between males and females appear relatively similar in this dataset.
+- Age appears to be a stronger differentiating factor than gender among the variables. 
 
 
-
-## Methodology
+# Methodology
 
 # Extract 
 Raw health indicator data was loaded from a CSV dataset. 
