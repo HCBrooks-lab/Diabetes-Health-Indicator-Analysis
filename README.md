@@ -10,7 +10,9 @@
 
 ## Project Overview
 This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and
-exploratory SQL analysis using a public health indicators dataset related to diabetes.
+exploratory SQL analysis using a public health indicators dataset related to diabetes. Due to the size and structure of the original dataset, a subset of relevant variables was selected for analysis, focusing on demographic indicators such as age group, gender, BMI, and smoking status. 
+
+The analysis explores how diabetes varies across demographic groups using Python, SQLite, and SQL queries. 
 
 
 ## Skills Demonstrated
@@ -45,6 +47,7 @@ Data cleaning included:
 - Initial dataset normalization and inspection
 - Standardizing column names
 - Handling missing values
+- Selecting a subset of relevant variables for analysis
 - Preparing fields for analysis
 
 ### Load
