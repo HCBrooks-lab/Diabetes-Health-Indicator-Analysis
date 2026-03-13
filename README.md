@@ -100,13 +100,13 @@ GROUP BY age_group;
 
 ## Repository Structure
 ```
-data/        → Raw dataset used in the analysis
+data/        → Raw dataset 
 images/      → Charts generated from the analysis
-notebooks/   → Jupyter notebook for exploratory data analysis
+notebooks/   → Jupyter notebook for EDA
 scripts/     → Python scripts for ETL and SQL analysis
 README.md    → Project documentation
 LICENSE      → MIT license
-.gitignore   → Prevents system files from being tracked
+.gitignore   → Hidden system files
 ```
 
 
