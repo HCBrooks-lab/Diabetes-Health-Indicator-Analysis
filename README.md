@@ -2,10 +2,10 @@
 
 # Diabetes Health Indicator Analysis
 
-**Project Type:** Exploratory Data Analysis (EDA)
-**Dataset:** BRFSS Public Health Indicators
-**Tools:** Python, Pandas, SQLite, SQL, Jupyter Notebook, Power BI
-**Focus:** Identifying demographic patterns in diabetes prevalence 
+**Project Type:** Exploratory Data Analysis (EDA)  
+**Dataset:** BRFSS Public Health Indicators  
+**Tools:** Python, Pandas, SQLite, SQL, Jupyter Notebook, Power BI  
+**Focus:** Identifying demographic patterns in diabetes prevalence
 
 
 ## Project Overview
