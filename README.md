@@ -2,28 +2,24 @@
 
 # Diabetes Health Indicator Analysis
 
+**Project Type:** Exploratory Data Analysis (EDA)
+**Dataset:** BRFSS Public Health Indicators
+**Tools:** Python, Pandas, SQLite, SQL, Jupyter Notebook, Power BI
+**Focus:** Identifying demographic patterns in diabetes prevalence 
+
 
 ## Project Overview
-This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and exploratory SQL analysis using a public health indicators dataset related to diabetes.
-
-This analysis explores how diabetes prevalence varies across demographic groups such as age and gender, using Python, SQLite, and SQL queries. 
+This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and
+exploratory SQL analysis using a public health indicators dataset related to diabetes.
 
 
 ## Skills Demonstrated
-- Problem Statement
-- Key Insights
-- Methodology
-- Tools Used
-- Visual Insights
-- Data extraction and transformation using Python.
-- SQL-based analysis with SQLite.
-- Exploratory data analysis and visualization.
-- Building a reproducible ETL workflow.
-
-
-## Visualization Preview
-![Diabetes Rate by Age Group](images/diabetes_age_chart.png)
-
+- Problem definition and analytical framing
+- Data extraction and transformation using Python
+- SQL-based data analysis with SQLite
+- Exploratory data analysis (EDA)
+- Data visualization and insight communication
+- Building a reproducible ETL workflow
 
 ---
 
@@ -33,25 +29,25 @@ Public health organizations need to understand which demographic groups may be a
 This project explores demographic patterns in diabetes prevalence using a structured ETL and analysis workflow.
 
 
-
 ## Key Insights
 - Diabetes prevalence increases significantly across older age groups.
 - Diabetes rates between males and females appear relatively similar in this dataset.
-- Age appears to be a stronger differentiating factor than gender among the variables. 
+- High blood pressure shows a strong relationship with diabetes outcomes. 
+  
 
+## Methodology
 
-# Methodology
-
-# Extract 
+### Extract 
 Raw health indicator data was loaded from a CSV dataset. 
 
-# Transform
+### Transform
 Data cleaning included: 
+- Initial dataset normalization and inspection
 - Standardizing column names
 - Handling missing values
 - Preparing fields for analysis
 
-# Load
+### Load
 Cleaned data was inserted into a SQLite database:
 diabetes_health.db
 
@@ -64,7 +60,7 @@ diabetes_health.db
 - SQL
 - Jupyter Notebook
 - VS Code
-
+- Power BI (data preparation and normalization)
 
 
 ## Visual Insights
@@ -77,8 +73,7 @@ The dataset includes approximately 253,680 respondents, with females slightly ou
 ### Diabetes by Age Group
 ![Diabetes Rate by Age Group](images/diabetes_age_chart.png)
 
-Diabetes prevalence increases across older age groups, suggeting that age may be a stronger differentiating factor than gender in this dataset. 
-
+Diabetes prevalence increases across older age groups, suggesting that age appears to be a stronger differentiating factor than gender within this dataset. 
 
 
 ## Example SQL Query
@@ -92,23 +87,32 @@ GROUP BY age_group;
 ```
 
 
+## How to Reproduce This Analysis
+1. Clone this repository
+2. Install required Python libraries
+3. Run the ETL script to pepare the dataset
+4. Execute SQL queries to analyze the data
+5. Open the Jupyter notebook to explore the visual analysis
 
-## Project Files
+
+## Repository Structure
 ```
-etl.diabetes.py                    # ETL pipeline
-analyze_diabetes_sql.py            # SQL analysis
-viz_diabetes.ipynb                 # Analysis Visualizations
-diabetes_health.db                 # SQLite database
-diabetes_012_health_indicators.csv # Raw dataset
-README.md
+data/        → Raw dataset used in the analysis
+images/      → Charts generated from the analysis
+notebooks/   → Jupyter notebook for exploratory data analysis
+scripts/     → Python scripts for ETL and SQL analysis
+README.md    → Project documentation
+LICENSE      → MIT license
+.gitignore   → Prevents system files from being tracked
 ```
 
 
 ## Limitations & Future Improvements
-- Expand analysis to additional demographic factors.
-- Add time-based trend analysis.
-- Explore predictive modeling techniques.
-- Build an interactive dashboard version.
+- Explore additional relationshps between multiple health indicators using
+  multivariate analysis. 
+- Investigate additional lifestyle factors that may influence diabetes outcomes. 
+- Build an interactive dashboard to visualize diabetes risk factors and demographic
+  patterns. 
 
 
 
