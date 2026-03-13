@@ -70,10 +70,10 @@ diabetes_health.db
 
 The dataset includes approximately 253,680 respondents, with females slightly outnumbering males. This gives context for interpreting demographic patterns in the analysis. 
 
-### Diabetes by Age Group
-![Diabetes Rate by Age Group](images/diabetes_age_chart.png)
+### Age Distribution of Respondents
+![Age Distribution of Respondents](images/diabetes_age_chart.png)
 
-Diabetes prevalence increases across older age groups, suggesting that age appears to be a stronger differentiating factor than gender within this dataset. 
+Respondents appear across all age groups, with higher counts in the middle-to-older age ranges. This provides context for interpreting demographic patterns observed in this analysis. 
 
 
 ## Example SQL Query
@@ -90,7 +90,7 @@ GROUP BY age_group;
 ## How to Reproduce This Analysis
 1. Clone this repository
 2. Install required Python libraries
-3. Run the ETL script to pepare the dataset
+3. Run the ETL script to prepare the dataset
 4. Execute SQL queries to analyze the data
 5. Open the Jupyter notebook to explore the visual analysis
 
@@ -108,7 +108,7 @@ LICENSE      → MIT license
 
 
 ## Limitations & Future Improvements
-- Explore additional relationshps between multiple health indicators using
+- Explore additional relationships between multiple health indicators using
   multivariate analysis. 
 - Investigate additional lifestyle factors that may influence diabetes outcomes. 
 - Build an interactive dashboard to visualize diabetes risk factors and demographic
