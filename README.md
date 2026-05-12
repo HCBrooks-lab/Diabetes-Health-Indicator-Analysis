@@ -7,6 +7,12 @@
 **Tools:** Python, Pandas, SQLite, SQL, Jupyter Notebook, Power BI  
 **Focus:** Identifying demographic patterns in diabetes prevalence
 
+## Recent Update (April 2026)
+- Revisited calculations for accuracy, which includes diabetes rates by age      and gender.
+- Improved chart labeling for clearer and more honest interpretation.
+- Refined SQL queries to ensure consistency in grouped counts and rate
+  calculations. 
+
 
 ## Project Overview
 This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and
