@@ -2,9 +2,13 @@
 
 An end-to-end public health analytics project examining how diabetes rates vary across demographic, lifestyle, and health-related factors in 253,680 survey responses.
 
-View the Interactive Tableau Dashboard · Open the Jupyter Notebook
+
+
 
 [View the Interactive Tableau Dashboard](https://public.tableau.com/views/HealthIndicatorAnalysis/DiabetesHealthIndicatorDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+
+[Open the Jupyter Notebook](https://github.com/HCBrooks-lab/diabetes_health_indicator/blob/main/notebooks/diabetes_health_exploratory_analysis.ipynb)
+
 
 ## Project Overview
 
@@ -28,19 +32,19 @@ The analysis uses a cleaned version of the 2015 BRFSS survey distributed through
 
 ### Key fields used in the analysis include:
 
-Diabetes outcome
+- Diabetes outcome
 
-Age group
+- Age group
 
-Sex
+- Sex
 
-Body mass index (BMI)
+- Body mass index (BMI)
 
-Blood pressure status
+- Blood pressure status
 
-History of smoking at least 100 cigarettes
+- History of smoking at least 100 cigarettes
 
-A validated, analysis-ready export was created for Tableau with 253,680 rows and 10 labeled fields.
+- A validated, analysis-ready export was created for Tableau with 253,680 rows and 10 labeled fields.
 
 ## Analysis Workflow
 
@@ -90,26 +94,24 @@ The Tableau Public workbook contains six worksheets organized into two connected
 
 - Navigation buttons allow users to move between the dashboards, with the overview displayed as the opening view.
 
-### Explore the Tableau Public Workbook
-
 ## Tools and Skills
 
-Python and pandas
+- Python and pandas
 Data cleaning, transformation, validation, and analysis
 
-SQLite and SQL
+- SQLite and SQL
 Structured storage, grouped analysis, and calculation checks
 
-Jupyter Notebook
+- Jupyter Notebook
 Reproducible exploratory analysis and documentation
 
-Tableau Public
+- Tableau Public
 Interactive visualization and dashboard design
 
-Power BI
+- Power BI
 Supporting data preparation and normalization
 
-VS Code
+- VS Code
 Project development and file management
 
 ## Example SQL Analysis
@@ -128,7 +130,7 @@ FROM health_indicators
 GROUP BY age_group
 ORDER BY age_group;
 
-Repository Structure
+## Repository Structure
 
 .
 ├── data/
@@ -170,6 +172,6 @@ The reported rates are descriptive and are not adjusted for survey design weight
 
 2015 BRFSS Survey Data and Documentation — CDC
 
-License
+## License
 
 This project is available under the MIT License.
