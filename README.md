@@ -1,135 +1,175 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+## Diabetes Health Indicator Analysis
 
-# Diabetes Health Indicator Analysis
+An end-to-end public health analytics project examining how diabetes rates vary across demographic, lifestyle, and health-related factors in 253,680 survey responses.
 
-**Project Type:** Exploratory Data Analysis (EDA)  
-**Dataset:** BRFSS Public Health Indicators  
-**Tools:** Python, Pandas, SQLite, SQL, Jupyter Notebook, Power BI  
-**Focus:** Identifying demographic patterns in diabetes prevalence
+View the Interactive Tableau Dashboard · Open the Jupyter Notebook
 
-## Recent Update (April 2026)
-- Revisited calculations for accuracy, which includes diabetes rates by age      and gender.
-- Improved chart labeling for clearer and more honest interpretation.
-- Refined SQL queries to ensure consistency in grouped counts and rate
-  calculations. 
-
+[View the Interactive Tableau Dashboard](https://public.tableau.com/views/HealthIndicatorAnalysis/DiabetesHealthIndicatorDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
 ## Project Overview
-This project demonstrates a simple ETL (Extract, Transform, Load) pipeline and
-exploratory SQL analysis using a public health indicators dataset related to diabetes. Due to the size and structure of the original dataset, a subset of relevant variables was selected for analysis, focusing on demographic indicators such as age group, gender, BMI, and smoking status. 
 
-The analysis explores how diabetes varies across demographic groups using Python, SQLite, and SQL queries. 
+This project uses 2015 Behavioral Risk Factor Surveillance System (BRFSS) data to explore patterns associated with diabetes. The workflow covers data preparation, validation, SQL analysis, exploratory analysis in Python, and interactive dashboard development in Tableau Public.
 
+The analysis is descriptive: it identifies differences between groups but does not claim that any factor causes diabetes.
 
-## Skills Demonstrated
-- Problem definition and analytical framing
-- Data extraction and transformation using Python
-- SQL-based data analysis with SQLite
-- Exploratory data analysis (EDA)
-- Data visualization and insight communication
-- Building a reproducible ETL workflow
+## Questions Explored
 
----
+- What percentage of respondents reported diabetes?
 
-## Problem Statement
-Public health organizations need to understand which demographic groups may be at higher risk for diabetes in order to support targeted prevention efforts and health business strategies. 
+- How does the diabetes rate vary by age group and BMI category?
 
-This project explores demographic patterns in diabetes prevalence using a structured ETL and analysis workflow.
+- How do rates compare between male and female respondents?
 
+- How do blood pressure status and smoking history relate to diabetes rates?
 
-## Key Insights
-- Diabetes prevalence increases significantly across older age groups.
-- Diabetes rates between males and females appear relatively similar in this dataset.
-- High blood pressure shows a strong relationship with diabetes outcomes. 
-  
+## Dataset
 
-## Methodology
+The analysis uses a cleaned version of the 2015 BRFSS survey distributed through Kaggle. The working dataset contains 253,680 respondent records.
 
-### Extract 
-Raw health indicator data was loaded from a CSV dataset. 
+### Key fields used in the analysis include:
 
-### Transform
-Data cleaning included: 
-- Initial dataset normalization and inspection
-- Standardizing column names
-- Handling missing values
-- Selecting a subset of relevant variables for analysis
-- Preparing fields for analysis
+Diabetes outcome
 
-### Load
-Cleaned data was inserted into a SQLite database:
-diabetes_health.db
+Age group
 
----
+Sex
 
-## Tools Used
-- Python
-- Pandas
-- SQLite
-- SQL
-- Jupyter Notebook
-- VS Code
-- Power BI (data preparation and normalization)
+Body mass index (BMI)
 
+Blood pressure status
 
-## Visual Insights
+History of smoking at least 100 cigarettes
 
-### Gender Distribution of Respondents
-![Gender Distribution](images/gender_distribution.png)
+A validated, analysis-ready export was created for Tableau with 253,680 rows and 10 labeled fields.
 
-The dataset includes approximately 253,680 respondents, with females slightly outnumbering males. This gives context for interpreting demographic patterns in the analysis. 
+## Analysis Workflow
 
-### Age Distribution of Respondents
-![Age Distribution of Respondents](images/diabetes_age_chart.png)
+- Extract — Loaded the health indicator data from CSV.
 
-Respondents appear across all age groups, with higher counts in the middle-to-older age ranges. This provides context for interpreting demographic patterns observed in this analysis. 
+- Transform: Reviewed data quality, standardized fields, created readable categories, and added a binary diabetes case indicator.
 
+- Load and analyze: Stored the prepared data in SQLite and used SQL, pandas, and Jupyter Notebook for validation and exploratory analysis.
 
-## Example SQL Query
-```sql
-SELECT age_group,
-       COUNT(*) AS total,
-       SUM(diabetes_012) AS diabetes_cases,
-       ROUND(CAST(SUM(diabetes_012) AS FLOAT) / COUNT(*), 2) AS diabetes_rate
+- Visualize: Exported a Tableau-ready dataset and built two connected dashboards in Tableau Public.
+
+## Key Findings
+
+- Overall diabetes rate: 13.9% of respondents reported diabetes.
+
+- Age: The rate generally increased with age and peaked at 21.8% among respondents ages 70–74.
+
+- BMI: Respondents categorized as obese had the highest rate at 23.4%, compared with 5.7% for those in the healthy-weight category.
+
+- Sex: The rate was 15.2% for male respondents and 13.0% for female respondents.
+
+- Blood pressure: Respondents with high blood pressure had a 24.4% diabetes rate, compared with 6.0% among those without high blood pressure.
+
+- Smoking history: Respondents who had smoked at least 100 cigarettes had a 16.3% rate, compared with 12.1% among those who had not.
+
+These results describe patterns within the dataset and should not be interpreted as evidence of causation.
+
+## Tableau Dashboards
+
+The Tableau Public workbook contains six worksheets organized into two connected dashboards:
+
+- Health Indicator Overview
+
+- Overall diabetes rate
+
+- Diabetes rate by age group
+
+- Diabetes rate by BMI category
+
+- Risk Factors
+
+- Diabetes rate by blood pressure status
+
+- Diabetes rate by sex
+
+- Diabetes rate by smoking history
+
+- Navigation buttons allow users to move between the dashboards, with the overview displayed as the opening view.
+
+### Explore the Tableau Public Workbook
+
+## Tools and Skills
+
+Python and pandas
+Data cleaning, transformation, validation, and analysis
+
+SQLite and SQL
+Structured storage, grouped analysis, and calculation checks
+
+Jupyter Notebook
+Reproducible exploratory analysis and documentation
+
+Tableau Public
+Interactive visualization and dashboard design
+
+Power BI
+Supporting data preparation and normalization
+
+VS Code
+Project development and file management
+
+## Example SQL Analysis
+
+The diabetes case count explicitly checks the outcome code to avoid treating other nonzero values as diabetes cases.
+
+SELECT
+    age_group,
+    COUNT(*) AS respondents,
+    SUM(CASE WHEN diabetes_012 = 2 THEN 1 ELSE 0 END) AS diabetes_cases,
+    ROUND(
+        100.0 * SUM(CASE WHEN diabetes_012 = 2 THEN 1 ELSE 0 END) / COUNT(*),
+        1
+    ) AS diabetes_rate_pct
 FROM health_indicators
-GROUP BY age_group;
-```
+GROUP BY age_group
+ORDER BY age_group;
 
+Repository Structure
 
-## How to Reproduce This Analysis
-1. Clone this repository
-2. Install required Python libraries
-3. Run the ETL script to prepare the dataset
-4. Execute SQL queries to analyze the data
-5. Open the Jupyter notebook to explore the visual analysis
+.
+├── data/
+│   └── processed/
+│       └── diabetes_tableau_ready.csv
+├── images/
+├── notebooks/
+│   └── diabetes_health_exploratory_analysis.ipynb
+├── scripts/
+├── README.md
+├── LICENSE
+└── .gitignore
 
+## Reproducing the Analysis
 
-## Repository Structure
-```
-data/        → Raw dataset 
-images/      → Charts generated from the analysis
-notebooks/   → Jupyter notebook for EDA
-scripts/     → Python scripts for ETL and SQL analysis
-README.md    → Project documentation
-LICENSE      → MIT license
-.gitignore   → Hidden system files
-```
+1. Clone this repository.
 
+2. Install the Python libraries used in the notebook and scripts.
 
-## Limitations & Future Improvements
-- Explore additional relationships between multiple health indicators using
-  multivariate analysis. 
-- Investigate additional lifestyle factors that may influence diabetes outcomes. 
-- Build an interactive dashboard to visualize diabetes risk factors and demographic
-  patterns. 
+3. Run the ETL workflow to prepare the data and SQLite database.
 
+4. Open the Jupyter Notebook to review the analysis and validation steps.
 
+5. Connect Tableau Public to data/processed/diabetes_tableau_ready.csv to recreate or extend the dashboards.
 
-## Data Source
-Kaggle public health dataset. 
+## Limitations
 
+The data comes from a cross-sectional survey, so the analysis cannot establish cause and effect.
 
+BRFSS health indicators are self-reported and may contain recall or reporting bias.
 
-## Author
-H. Brooks
+The results reflect 2015 survey data and may not represent current diabetes patterns.
 
+The reported rates are descriptive and are not adjusted for survey design weights or other confounding factors.
+
+## Data Sources
+
+- Diabetes Health Indicators Dataset — Kaggle
+
+2015 BRFSS Survey Data and Documentation — CDC
+
+License
+
+This project is available under the MIT License.
