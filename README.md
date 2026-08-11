@@ -116,22 +116,35 @@ Project development and file management
 
 ## Example SQL Analysis
 
-The diabetes case count explicitly checks the outcome code to avoid treating other nonzero values as diabetes cases.
+This query calculates the diabetes rate by age group while counting only confirmed diabetes cases.
 
+```sql
 SELECT
     age_group,
     COUNT(*) AS respondents,
-    SUM(CASE WHEN diabetes_012 = 2 THEN 1 ELSE 0 END) AS diabetes_cases,
+    SUM(
+        CASE 
+            WHEN diabetes_012 = 2 THEN 1 
+            ELSE 0 
+        END
+    ) AS diabetes_cases,
     ROUND(
-        100.0 * SUM(CASE WHEN diabetes_012 = 2 THEN 1 ELSE 0 END) / COUNT(*),
+        100.0 * SUM(
+            CASE 
+                WHEN diabetes_012 = 2 THEN 1 
+                ELSE 0 
+            END
+        ) / COUNT(*),
         1
     ) AS diabetes_rate_pct
 FROM health_indicators
 GROUP BY age_group
 ORDER BY age_group;
+```
 
 ## Repository Structure
 
+```text
 .
 ├── data/
 │   └── processed/
@@ -143,6 +156,7 @@ ORDER BY age_group;
 ├── README.md
 ├── LICENSE
 └── .gitignore
+```
 
 ## Reproducing the Analysis
 
