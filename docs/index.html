@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="An analysis of diabetes outcomes across demographic, lifestyle, and health-related factors using BRFSS 2015 data."
+    >
+
+    <title>Diabetes Health Indicator Analysis</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="hero">
+        <nav class="navigation">
+            <a class="site-name" href="#">Diabetes Analysis</a>
+
+            <div class="nav-links">
+                <a href="#findings">Findings</a>
+                <a href="#visuals">Visuals</a>
+                <a href="#methods">Methods</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <p class="eyebrow">PUBLIC HEALTH DATA ANALYSIS</p>
+
+            <h1>Diabetes Health Indicator Analysis</h1>
+
+            <p class="hero-description">
+                An end-to-end analytics project examining how observed
+                diabetes rates vary across demographic, lifestyle, and
+                health-related factors in 253,680 survey responses.
+            </p>
+
+            <div class="button-group">
+                <a
+                    class="button primary-button"
+                    href="https://public.tableau.com/app/profile/h.brooks/viz/HealthIndicatorAnalysis/DiabetesHealthIndicatorDashboard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Tableau Dashboard
+                </a>
+
+                <a
+                    class="button secondary-button"
+                    href="https://github.com/HCBrooks-lab/Diabetes-Health-Indicator-Analysis"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View GitHub Repository
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="summary-section">
+            <div class="summary-card">
+                <span class="summary-value">253,680</span>
+                <span class="summary-label">Survey Responses</span>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-value">13.9%</span>
+                <span class="summary-label">Observed Diabetes Rate</span>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-value">2015</span>
+                <span class="summary-label">BRFSS Dataset</span>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-value">6</span>
+                <span class="summary-label">Factors Analyzed</span>
+            </div>
+        </section>
+
+        <section class="content-section" id="findings">
+            <p class="section-label">PROJECT OVERVIEW</p>
+            <h2>Understanding patterns in diabetes outcomes</h2>
+
+            <p class="section-introduction">
+                This project uses 2015 Behavioral Risk Factor Surveillance
+                System data to compare observed diabetes rates across age,
+                sex, BMI category, blood pressure status, and smoking
+                history. The analysis is descriptive and identifies
+                relationships within the dataset without claiming causation.
+            </p>
+
+            <div class="findings-grid">
+                <article class="finding-card">
+                    <h3>Age</h3>
+                    <p>
+                        The diabetes rate generally increased with age,
+                        reaching 21.8% among respondents ages 70–74.
+                    </p>
+                </article>
+
+                <article class="finding-card">
+                    <h3>BMI</h3>
+                    <p>
+                        Respondents in the obesity category had a 23.4%
+                        diabetes rate, compared with 5.7% for the
+                        healthy-weight category.
+                    </p>
+                </article>
+
+                <article class="finding-card">
+                    <h3>Blood Pressure</h3>
+                    <p>
+                        Respondents reporting high blood pressure had a 24.4%
+                        diabetes rate, compared with 6.0% among those who did not.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="visual-section" id="visuals">
+            <p class="section-label">SELECTED VISUALS</p>
+            <h2>Key comparisons</h2>
+
+            <article class="visual-card">
+                <div class="visual-copy">
+                    <span class="visual-number">01</span>
+                    <h3>Diabetes Rate by Age Group</h3>
+                    <p>
+                        The observed rate rises across most age groups before
+                        reaching its highest point among respondents ages
+                        70–74. Rates remain comparatively high after age 74.
+                    </p>
+                </div>
+
+                <img
+                    src="images/diabetes_rate_by_age_group.png"
+                    alt="Line chart showing diabetes rate by age group"
+                >
+            </article>
+
+            <article class="visual-card reverse">
+                <div class="visual-copy">
+                    <span class="visual-number">02</span>
+                    <h3>Diabetes Rate by BMI Category</h3>
+                    <p>
+                        Diabetes rates increase across the higher BMI
+                        categories, with the largest observed rate appearing
+                        in the obesity category.
+                    </p>
+                </div>
+
+                <img
+                    src="images/diabetes_rate_by_bmi_category.png"
+                    alt="Horizontal bar chart showing diabetes rate by BMI category"
+                >
+            </article>
+
+            <article class="visual-card">
+                <div class="visual-copy">
+                    <span class="visual-number">03</span>
+                    <h3>Diabetes Rate by Blood Pressure Status</h3>
+                    <p>
+                        The largest comparison in the selected visuals appears
+                        between respondents reporting high blood pressure and
+                        those who did not.
+                    </p>
+                </div>
+
+                <img
+                    src="images/diabetes_rate_by_blood_pressure.png"
+                    alt="Bar chart comparing diabetes rates by blood pressure status"
+                >
+            </article>
+        </section>
+
+        <section class="content-section methods-section" id="methods">
+            <p class="section-label">PROJECT WORKFLOW</p>
+            <h2>From raw data to interactive reporting</h2>
+
+            <div class="workflow-grid">
+                <div>
+                    <span>01</span>
+                    <h3>Prepare</h3>
+                    <p>
+                        Reviewed data quality, retained valid survey records,
+                        and mapped coded fields to readable labels.
+                    </p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <h3>Analyze</h3>
+                    <p>
+                        Calculated group-level diabetes rates using Python,
+                        pandas, and descriptive analysis.
+                    </p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <h3>Validate</h3>
+                    <p>
+                        Recreated selected calculations in SQLite and confirmed
+                        that the SQL and pandas results matched.
+                    </p>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <h3>Visualize</h3>
+                    <p>
+                        Developed charts in Python and an interactive reporting
+                        dashboard in Tableau Public.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="limitations-section">
+            <div>
+                <p class="section-label">IMPORTANT CONTEXT</p>
+                <h2>Limitations</h2>
+            </div>
+
+            <p>
+                The dataset contains self-reported responses and does not
+                include survey-weight fields. Results describe patterns within
+                this dataset and should not be interpreted as national
+                prevalence estimates or evidence that one factor causes
+                diabetes.
+            </p>
+        </section>
+
+        <section class="callout-section">
+            <h2>Explore the full analysis</h2>
+
+            <p>
+                Use the interactive dashboard to compare diabetes outcomes
+                across all analyzed demographic and health factors.
+            </p>
+
+            <a
+                class="button light-button"
+                href="https://public.tableau.com/app/profile/h.brooks/viz/HealthIndicatorAnalysis/DiabetesHealthIndicatorDashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open Tableau Dashboard
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Diabetes Health Indicator Analysis</p>
+        <p>Created by Hallene Brooks</p>
+    </footer>
+</body>
+</html>

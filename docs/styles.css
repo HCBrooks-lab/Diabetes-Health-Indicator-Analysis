@@ -1,0 +1,519 @@
+/* ---------- Base styles ---------- */
+
+:root {
+    --navy: #102a43;
+    --dark-navy: #081f33;
+    --blue: #2f6f9f;
+    --teal: #2f8f9d;
+    --light-teal: #e7f5f5;
+    --light-blue: #edf5fa;
+    --white: #ffffff;
+    --off-white: #f7fafc;
+    --text: #243b53;
+    --muted-text: #52677a;
+    --border: #d9e2ec;
+    --shadow: 0 12px 28px rgba(16, 42, 67, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--off-white);
+    color: var(--text);
+    font-family:
+        Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ---------- Hero and navigation ---------- */
+
+.hero {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8, 31, 51, 0.98),
+            rgba(16, 42, 67, 0.96)
+        );
+    color: var(--white);
+    padding: 0 6% 90px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 0;
+}
+
+.site-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #d9e8f2;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 75px auto 0;
+    text-align: center;
+}
+
+.eyebrow,
+.section-label {
+    margin: 0 0 14px;
+    color: #68c3c8;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.hero h1 {
+    max-width: 820px;
+    margin: 0 auto;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.hero-description {
+    max-width: 740px;
+    margin: 28px auto 0;
+    color: #d9e8f2;
+    font-size: 1.15rem;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.primary-button {
+    background: var(--teal);
+    color: var(--white);
+}
+
+.primary-button:hover {
+    background: #267d89;
+}
+
+.secondary-button {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--white);
+}
+
+.secondary-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ---------- Shared section styles ---------- */
+
+main {
+    overflow: hidden;
+}
+
+.content-section,
+.visual-section,
+.limitations-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 100px 6%;
+}
+
+.section-label {
+    color: var(--teal);
+}
+
+h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h3 {
+    color: var(--navy);
+}
+
+.section-introduction {
+    max-width: 820px;
+    margin: 22px 0 42px;
+    color: var(--muted-text);
+    font-size: 1.08rem;
+}
+
+
+/* ---------- Summary cards ---------- */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1080px;
+    margin: -45px auto 0;
+    padding: 0 4%;
+    position: relative;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 130px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.summary-value {
+    color: var(--blue);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.summary-label {
+    margin-top: 4px;
+    color: var(--muted-text);
+    font-size: 0.88rem;
+}
+
+
+/* ---------- Findings ---------- */
+
+.findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.finding-card {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 10px;
+}
+
+.finding-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+.finding-card p {
+    margin: 0;
+    color: var(--muted-text);
+}
+
+
+/* ---------- Visual cards ---------- */
+
+.visual-section {
+    max-width: none;
+    background: var(--light-blue);
+}
+
+.visual-section > p,
+.visual-section > h2,
+.visual-card {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.visual-section > h2 {
+    margin-bottom: 42px;
+}
+
+.visual-card {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    align-items: center;
+    gap: 45px;
+    margin-bottom: 34px;
+    padding: 34px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(16, 42, 67, 0.07);
+}
+
+.visual-card.reverse {
+    grid-template-columns: 1.5fr 0.8fr;
+}
+
+.visual-card.reverse .visual-copy {
+    order: 2;
+}
+
+.visual-number {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--teal);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.visual-copy h3 {
+    margin: 0 0 14px;
+    font-size: 1.45rem;
+    line-height: 1.3;
+}
+
+.visual-copy p {
+    margin: 0;
+    color: var(--muted-text);
+}
+
+.visual-card img {
+    width: 100%;
+    border: 1px solid #e6edf2;
+    border-radius: 8px;
+}
+
+
+/* ---------- Workflow ---------- */
+
+.methods-section {
+    max-width: none;
+    background: var(--white);
+}
+
+.methods-section > p,
+.methods-section > h2,
+.workflow-grid {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 45px;
+}
+
+.workflow-grid div {
+    padding-left: 18px;
+    border-left: 3px solid var(--teal);
+}
+
+.workflow-grid span {
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.workflow-grid h3 {
+    margin: 8px 0;
+}
+
+.workflow-grid p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 0.94rem;
+}
+
+
+/* ---------- Limitations ---------- */
+
+.limitations-section {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.limitations-section > p {
+    margin: 0;
+    padding: 25px;
+    background: var(--light-teal);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    color: var(--muted-text);
+}
+
+
+/* ---------- Final callout ---------- */
+
+.callout-section {
+    padding: 75px 6%;
+    background: var(--teal);
+    color: var(--white);
+    text-align: center;
+}
+
+.callout-section h2 {
+    color: var(--white);
+}
+
+.callout-section p {
+    max-width: 650px;
+    margin: 18px auto 28px;
+    color: #e7f7f7;
+}
+
+.light-button {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.light-button:hover {
+    background: var(--light-blue);
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 6%;
+    background: var(--dark-navy);
+    color: #b9cad6;
+    font-size: 0.88rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ---------- Responsive layout ---------- */
+
+@media (max-width: 900px) {
+    .summary-section,
+    .findings-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .visual-card,
+    .visual-card.reverse,
+    .limitations-section {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-card.reverse .visual-copy {
+        order: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 0 6% 75px;
+    }
+
+    .navigation {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero-content {
+        margin-top: 50px;
+        text-align: left;
+    }
+
+    .hero-description {
+        margin-left: 0;
+    }
+
+    .button-group {
+        justify-content: flex-start;
+    }
+
+    .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .summary-section,
+    .findings-grid,
+    .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section,
+    .visual-section,
+    .limitations-section {
+        padding: 75px 6%;
+    }
+
+    .visual-card {
+        gap: 24px;
+        padding: 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
