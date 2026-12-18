@@ -4,7 +4,7 @@ An end-to-end public health analytics project examining how diabetes rates vary 
 
 - [View the Interactive Tableau Dashboard](https://public.tableau.com/views/HealthIndicatorAnalysis/DiabetesHealthIndicatorDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 - [Open the Jupyter Notebook](./notebooks/diabetes_health_exploratory_analysis.ipynb)
-- **[View the Diabetes Health Indicator Analysis Website](https://hcbrooks-lab.github.io/Diabetes-Health-Indicator-Analysis/)** — Explore the project overview, key findings, visualizations, methodology, and interactive Tableau dashboard.
+- [View the Diabetes Health Indicator Analysis Website](https://hcbrooks-lab.github.io/Diabetes-Health-Indicator-Analysis/) — Explore the project overview, key findings, visualizations, methodology, and interactive Tableau dashboard.
 
 ## Project Overview
 
